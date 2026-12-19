@@ -2,6 +2,12 @@
 
 Newest first. Additive changes within `v1` are listed here; breaking changes would only come with a new version. See [Versioning](/api/versioning).
 
+## December 2026: list events
+
+- `GET /events`: your events, 20 a page by default (up to 50)
+- `filter[when]` (`upcoming`, `past`, `all`), `filter[title]`, `filter[free]`, `filter[venue_id]`, `filter[category]`
+- `sort=starts_at` or `-starts_at`, and the same `include` as a single event
+
 ## December 2026: rate limits
 
 - 600 calls a minute per key, with `X-RateLimit-Limit` and `X-RateLimit-Remaining` on every response
@@ -25,7 +31,6 @@ Newest first. Additive changes within `v1` are listed here; breaking changes wou
 
 ## Coming next
 
-- `GET /events`: your events, paged
 - ETags and caching headers
 - A Developers page in your account settings: keys, usage and logs
 - The JavaScript SDK and React hooks

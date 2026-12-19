@@ -1,5 +1,58 @@
 # Events
 
+## List events
+
+```
+GET /events
+```
+
+Your account's events, a page at a time: upcoming events by default, soonest first. With a live key, only public, published events; with a test key, also drafts and private events. Each event is the same [event object](#the-event-object) as `GET /events/{id or slug}`.
+
+### Parameters
+
+| Parameter | Description |
+|---|---|
+| `page` | Which page, from `1`. Default `1`. |
+| `per_page` | Events per page, `1` to `50`. Default `20`. |
+| `filter[when]` | `upcoming` (default), `past` or `all` |
+| `filter[title]` | Events whose title contains this |
+| `filter[free]` | `true` for free events, `false` for paid ones |
+| `filter[venue_id]` | Events at this venue (a venue's `id` from `include=venue`) |
+| `filter[category]` | Events in these categories, comma-separated slugs |
+| `sort` | `starts_at` or `-starts_at` (newest first). Default `starts_at`, or `-starts_at` for past events. |
+| `include` | Comma-separated: `ticket_types`, `venue`, `dates` |
+
+### Example
+
+```bash
+curl "https://api.localinvitation.com/api/sdk/v1/events?per_page=2&include=ticket_types" \
+  -H "Authorization: Bearer sk_live_…"
+```
+
+```json
+{
+  "data": [
+    { "object": "event", "id": 1204, "slug": "take-4", "title": "TAKE 4", "starts_at": "2027-03-14T15:00:00-07:00", "…": "…" },
+    { "object": "event", "id": 1219, "slug": "spring-mixer", "title": "Spring Mixer", "starts_at": "2027-04-02T19:00:00-07:00", "…": "…" }
+  ],
+  "meta": {
+    "page": 1,
+    "per_page": 2,
+    "total": 5,
+    "last_page": 3,
+    "has_more": true
+  },
+  "links": {
+    "next": "https://api.localinvitation.com/api/sdk/v1/events?per_page=2&include=ticket_types&page=2",
+    "prev": null
+  }
+}
+```
+
+To get every page, follow `links.next` until it's `null`. Page links never include your key, so send it with each request the same way as the first.
+
+Referral keys aren't taken on the list, because each promoter's link belongs to one event. To credit a promoter, fetch that event with [`referral_key`](#referral-links).
+
 ## Get an event
 
 ```
@@ -97,7 +150,6 @@ curl "https://api.localinvitation.com/api/sdk/v1/events/take-4?include=ticket_ty
   }
 }
 ```
-
 ## The event object
 
 | Field | Type | Description |

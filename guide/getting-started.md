@@ -3,7 +3,7 @@
 The LocalInvitation API lets you show your events on your own website: titles, dates, ticket types and prices, always up to date with what's on LocalInvitation. Buyers check out on LocalInvitation.
 
 ::: tip Early access
-The API is in early access. Today you can fetch a single event. Listing events, the JavaScript SDK and the HTML embed are coming; see the [changelog](/changelog).
+The API is in early access. Today you can list your events and fetch any one of them. The JavaScript SDK and the HTML embed are coming; see the [changelog](/changelog).
 :::
 
 ## 1. Get a key

@@ -12,8 +12,8 @@ All requests are `GET` over HTTPS. Responses are JSON.
 
 | Method | Path | What it returns | Status |
 |---|---|---|---|
+| `GET` | [`/events`](/api/events#list-events) | Your events, a page at a time | Available |
 | `GET` | [`/events/{id or slug}`](/api/events#get-an-event) | One event | Available |
-| `GET` | `/events` | Your events, paged | Coming soon |
 
 ## Conventions
 
