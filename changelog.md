@@ -2,6 +2,11 @@
 
 Newest first. Additive changes within `v1` are listed here; breaking changes would only come with a new version. See [Versioning](/api/versioning).
 
+## December 2026: rate limits
+
+- 600 calls a minute per key, with `X-RateLimit-Limit` and `X-RateLimit-Remaining` on every response
+- `429 rate_limited` with `Retry-After` over the limit
+
 ## December 2026: links, embeds and referrals
 
 - `referral_key` parameter: carried onto every link, so promoters' sites earn commission

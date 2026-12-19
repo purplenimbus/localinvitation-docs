@@ -30,5 +30,6 @@ Errors use HTTP status codes and one JSON shape:
 | 403 | `secret_key_in_browser` | A secret key was sent from a browser | Use a publishable key there, and rotate the secret key |
 | 403 | `insufficient_scope` | The key can't use this endpoint | Ask for the scope you need |
 | 404 | `not_found` | No such event for your account, or it isn't visible to this key | Check the slug; drafts need a test key |
+| 429 | `rate_limited` | Too many calls with this key in a minute | Wait for `Retry-After` seconds, and cache responses. See [Rate limits](/guide/usage#rate-limits) |
 
 New codes may be added. Treat an unknown code by its HTTP status.
