@@ -2,6 +2,15 @@
 
 Newest first. Additive changes within `v1` are listed here; breaking changes would only come with a new version. See [Versioning](/api/versioning).
 
+## December 2026: links, embeds and referrals
+
+- `referral_key` parameter: carried onto every link, so promoters' sites earn commission
+- Direct checkout link on each ticket type (`checkout_url`)
+- Upcoming tiers (`availability: "upcoming"`), e.g. regular after early bird
+- `reservation_url` for events that take table reservations
+- `embeds.event` and `embeds.seating_chart`, as a URL and as iframe HTML
+- Full street address and coordinates in `location`
+
 ## December 2026: early access
 
 - `GET /events/{id or slug}` with `include=ticket_types,venue,dates`

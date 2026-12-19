@@ -14,6 +14,7 @@ Returns one of your account's events. With a live key, only public, published ev
 |---|---|---|
 | `id or slug` | path | The event's numeric id or its slug (`take-4`) |
 | `include` | query | Comma-separated: `ticket_types`, `venue`, `dates` |
+| `referral_key` | query | A promoter's referral key for this event. Carried onto every link in the response, so sales through them earn the promoter's commission. See [Referral links](#referral-links). |
 
 ### Example
 
@@ -40,30 +41,59 @@ curl "https://api.localinvitation.com/api/sdk/v1/events/take-4?include=ticket_ty
     "min_age": 19,
     "dress_code": "formal",
     "currency": "CAD",
-    "location": { "city": "Vancouver", "region": "BC", "country": "Canada" },
+    "location": {
+      "name": "GRIO",
+      "street": "520 Alexander Street",
+      "city": "Vancouver",
+      "region": "BC",
+      "postal_code": "V6A 1C7",
+      "country": "Canada",
+      "formatted": "GRIO, 520 Alexander Street, Vancouver, BC",
+      "latitude": 49.2838,
+      "longitude": -123.0935
+    },
+    "referral_key": null,
     "url": "https://localinvitation.com/events/take-4",
     "checkout_url": "https://localinvitation.com/events/take-4",
+    "reservation_url": "https://…/Xy12Ab",
+    "embeds": {
+      "event": {
+        "url": "https://embed.localinvitation.com/event_listings/embed/take-4",
+        "html": "<div style=\"position:relative;padding-top:100%;\"><iframe src=\"…\" …></iframe></div>"
+      },
+      "seating_chart": {
+        "url": "https://embed.localinvitation.com/Qw34Er",
+        "html": "<div style=\"position:relative;padding-top:75%;\"><iframe src=\"…\" …></iframe></div>"
+      }
+    },
     "ticket_types": [
       {
         "object": "ticket_type",
         "id": 88,
-        "name": "General admission",
+        "name": "Early bird",
         "description": null,
-        "price": { "amount": 4500, "currency": "CAD" },
+        "price": { "amount": 3500, "currency": "CAD" },
         "is_vip": false,
         "availability": "available",
         "max_per_order": 10,
         "sale_starts_at": null,
-        "sale_ends_at": "2027-03-14T15:00:00-07:00"
+        "sale_ends_at": "2027-01-31T23:59:00-08:00",
+        "checkout_url": "https://api.localinvitation.com/api/guest/checkout?price_id=88&quantity=1"
+      },
+      {
+        "object": "ticket_type",
+        "id": 89,
+        "name": "Regular",
+        "description": null,
+        "price": { "amount": 4500, "currency": "CAD" },
+        "is_vip": false,
+        "availability": "upcoming",
+        "max_per_order": 10,
+        "sale_starts_at": "2027-02-01T00:00:00-08:00",
+        "sale_ends_at": null,
+        "checkout_url": null
       }
-    ],
-    "venue": {
-      "object": "venue",
-      "id": 12,
-      "name": "GRIO",
-      "slug": "grio",
-      "location": { "city": "Vancouver", "region": "BC", "country": "Canada" }
-    }
+    ]
   }
 }
 ```
@@ -85,9 +115,13 @@ curl "https://api.localinvitation.com/api/sdk/v1/events/take-4?include=ticket_ty
 | `min_age` | integer \| null | |
 | `dress_code` | string \| null | |
 | `currency` | string \| null | ISO 4217, e.g. `CAD` |
-| `location` | object | `city`, `region`, `country`. No street address. |
+| `location` | [location](#the-location-object) | The event's address |
+| `referral_key` | string \| null | The referral key you passed, if any |
 | `url` | string | The event's public page |
-| `checkout_url` | string | Where to send buyers |
+| `checkout_url` | string | The event page, where buyers pick tickets. For one tier straight to payment, use the ticket type's `checkout_url`. |
+| `reservation_url` | string \| null | The table booking page, when the event takes reservations |
+| `embeds.event` | embed | The event card, ready to paste |
+| `embeds.seating_chart` | embed \| null | The seating chart (view only), once the organizer publishes one |
 | `ticket_types` | array | With `include=ticket_types` |
 | `venue` | object | With `include=venue` |
 | `dates` | array | With `include=dates`, for multi-date events |
@@ -102,11 +136,43 @@ curl "https://api.localinvitation.com/api/sdk/v1/events/take-4?include=ticket_ty
 | `description` | string \| null | |
 | `price` | money | `{ "amount": 4500, "currency": "CAD" }`, amount in cents |
 | `is_vip` | boolean | |
-| `availability` | string | `available` or `sold_out` |
+| `availability` | string | `available`, `sold_out`, or `upcoming` (a later tier, e.g. regular after early bird) |
 | `max_per_order` | integer \| null | |
 | `sale_starts_at`, `sale_ends_at` | string \| null | ISO 8601 |
+| `checkout_url` | string \| null | Straight to payment for this tier, skipping the event page. `null` unless `available`. Change `quantity=1` in the link to sell more than one. |
 
-Only ticket types on sale or sold out are listed, cheapest first.
+Tiers on sale, sold out and scheduled to go on sale are listed, in the order they go on sale.
+
+## The location object
+
+| Field | Type | Description |
+|---|---|---|
+| `name` | string \| null | Venue or place name, if set |
+| `street` | string \| null | Street address, with unit number if any |
+| `city`, `region`, `postal_code`, `country` | string \| null | |
+| `formatted` | string \| null | One line, ready to show |
+| `latitude`, `longitude` | number \| null | For maps |
+
+## The embed object
+
+| Field | Type | Description |
+|---|---|---|
+| `url` | string | The page to put in an `<iframe>` |
+| `html` | string | A responsive `<iframe>` snippet, ready to paste |
+
+## Referral links
+
+Promoters share links like `https://localinvitation.com/events/take-4?referral_key=C775fY`. Pass that `referral_key` to the API and every link in the response carries it: the event page, each tier's direct checkout and the event embed. Sales through those links are credited to the promoter.
+
+```bash
+curl "https://api.localinvitation.com/api/sdk/v1/events/take-4?include=ticket_types&referral_key=C775fY&key=pk_live_…"
+```
+
+A key that isn't a referral link for this event is refused with `400 invalid_param` (`param: "referral_key"`).
+
+::: info
+Table reservations don't credit referrals yet, so `reservation_url` doesn't carry the key.
+:::
 
 ## The venue object
 
@@ -116,7 +182,7 @@ Only ticket types on sale or sold out are listed, cheapest first.
 | `id` | integer |
 | `name` | string |
 | `slug` | string \| null |
-| `location` | `city`, `region`, `country` |
+| `location` | [location](#the-location-object) |
 
 ## The event date object
 

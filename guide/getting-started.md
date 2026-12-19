@@ -58,7 +58,9 @@ const res = await fetch(
 const { data: event } = await res.json()
 ```
 
-Send buyers to `event.checkout_url` when they click "Get tickets".
+Send buyers to `event.checkout_url` when they click "Get tickets", or straight to payment for one tier with that ticket type's `checkout_url`.
+
+Selling for a promoter? Add their `referral_key` to the request and every link credits them. See [Referral links](/api/events#referral-links).
 
 ## Next
 

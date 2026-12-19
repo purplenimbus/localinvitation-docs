@@ -4,15 +4,16 @@ The API returns **public event information only**: what anyone could see on your
 
 ## What the API returns
 
-- **Events:** title, description, dates, time zone, status, cover image, city, region and country, currency, minimum age, dress code, and the event's public and checkout links.
-- **Ticket types:** name, description, price, whether it's available or sold out, the most per order, and the sale window.
-- **Venue:** name and city.
+- **Events:** title, description, dates, time zone, status, cover image, the event's address as shown on its page, currency, minimum age and dress code.
+- **Links and embeds:** the event page, direct checkout for each tier, table reservations, the event card embed, and the seating chart in view-only mode.
+- **Ticket types:** name, description, price, whether it's available, sold out or coming up, the most per order, and the sale window.
+- **Venue:** name and address.
 - **Dates:** each public date of a multi-date event.
 
 ## What it never returns
 
 - Buyers, guests, attendants or contacts
-- Promoters, affiliates, staff or anyone else working at the event
+- Promoters, affiliates, staff or anyone else working at the event (a referral key you send is echoed back, nothing more)
 - Any email address, phone number or personal name
 - Orders, tickets, payments, payouts or invoices
 - Your account's or bank's details
@@ -20,7 +21,7 @@ The API returns **public event information only**: what anyone could see on your
 
 ## Ticket availability
 
-Ticket types say `available` or `sold_out`. They don't give exact numbers left, so your sales stay your business.
+Ticket types say `available`, `sold_out` or `upcoming`. They don't give exact numbers left, so your sales stay your business.
 
 ## Checkout
 
