@@ -1,5 +1,7 @@
 import { defineConfig } from 'vitepress'
 
+const base = process.env.DOCS_BASE ?? '/localinvitation-docs/'
+
 // Adding a page: create the .md file, then add it to the sidebar below.
 // See CONTRIBUTING.md.
 
@@ -10,7 +12,7 @@ export default defineConfig({
   lastUpdated: true,
 
   // GitHub Pages serves the site from /localinvitation-docs/. Set DOCS_BASE=/ for a custom domain.
-  base: process.env.DOCS_BASE ?? '/localinvitation-docs/',
+  base,
 
   themeConfig: {
     nav: [
@@ -30,6 +32,7 @@ export default defineConfig({
             { text: 'Test and live', link: '/guide/test-and-live' },
             { text: 'Your data and privacy', link: '/guide/privacy' },
             { text: 'Usage and logs', link: '/guide/usage' },
+            { text: 'Terms of use', link: '/guide/terms' },
           ],
         },
       ],
@@ -68,7 +71,7 @@ export default defineConfig({
     socialLinks: [{ icon: 'github', link: 'https://github.com/purplenimbus/localinvitation-docs' }],
 
     footer: {
-      message: 'Questions? Email developers@localinvitation.com',
+      message: `Questions? Email developers@localinvitation.com · <a href="${base}guide/terms">API terms of use</a>`,
       copyright: '© LocalInvitation',
     },
   },
