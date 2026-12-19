@@ -10,7 +10,7 @@ The API is in early access. Today you can list your events and fetch any one of 
 
 Email [developers@localinvitation.com](mailto:developers@localinvitation.com) with your account and the website you'll use the key on. You'll get a **test** key first. See [API keys](/guide/api-keys).
 
-A key looks like `pk_test_4fG7…` and is shown once. Keep it somewhere safe.
+A key looks like `pk_test_4fG7…` and is shown once. Keep it somewhere safe. Using a key means agreeing to the [API terms of use](/guide/terms).
 
 ## 2. Make your first request
 
