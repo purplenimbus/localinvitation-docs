@@ -2,6 +2,18 @@
 
 Newest first. Additive changes within `v1` are listed here; breaking changes would only come with a new version. See [Versioning](/api/versioning).
 
+## December 2026: ended tiers and events
+
+- Ticket `availability` can be `ended`: the tier's sale window closed, or the event is over. Ended tiers have no `checkout_url`.
+- A tier whose sale opens later is `upcoming` with no `checkout_url`.
+- An event's `status` is `ended` once its end time has passed.
+- A tier with no name of its own is called `General admission` (or `VIP`).
+
+## December 2026: JavaScript SDK and React hooks
+
+- [`@localinvitation/sdk`](/sdk/javascript), installed from GitHub: `events.retrieve`, `events.list`, `events.listAll`, typed errors, retries
+- [React hooks](/sdk/react): `LiProvider`, `useEvent`, `useEvents`
+
 ## December 2026: list events
 
 - `GET /events`: your events, 20 a page by default (up to 50)
@@ -33,4 +45,4 @@ Newest first. Additive changes within `v1` are listed here; breaking changes wou
 
 - ETags and caching headers
 - A Developers page in your account settings: keys, usage and logs
-- The JavaScript SDK and React hooks
+- Referral credit on table reservations
