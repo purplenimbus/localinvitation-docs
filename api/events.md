@@ -159,7 +159,7 @@ curl "https://api.localinvitation.com/api/sdk/v1/events/take-4?include=ticket_ty
 | `slug` | string | The last part of the event's URL |
 | `title` | string | |
 | `description` | string \| null | |
-| `status` | string | `draft` (test keys only), `on_sale`, `sold_out`, `ended` or `unavailable` |
+| `status` | string | `draft` (test keys only), `on_sale`, `sold_out`, `ended` or `unavailable`. `ended` once `ends_at` (or `starts_at`, with no end) has passed. |
 | `cover_image` | string \| null | Image URL |
 | `starts_at`, `ends_at` | string \| null | ISO 8601 |
 | `time_zone` | string \| null | IANA name, e.g. `America/Vancouver` |
@@ -188,12 +188,12 @@ curl "https://api.localinvitation.com/api/sdk/v1/events/take-4?include=ticket_ty
 | `description` | string \| null | |
 | `price` | money | `{ "amount": 4500, "currency": "CAD" }`, amount in cents |
 | `is_vip` | boolean | |
-| `availability` | string | `available`, `sold_out`, or `upcoming` (a later tier, e.g. regular after early bird) |
+| `availability` | string | `available`, `sold_out`, `upcoming` (its sale hasn't opened, e.g. regular after early bird) or `ended` (its sale closed, or the event is over) |
 | `max_per_order` | integer \| null | |
 | `sale_starts_at`, `sale_ends_at` | string \| null | ISO 8601 |
 | `checkout_url` | string \| null | Straight to payment for this tier, skipping the event page. `null` unless `available`. Change `quantity=1` in the link to sell more than one. |
 
-Tiers on sale, sold out and scheduled to go on sale are listed, in the order they go on sale.
+Every ticket tier is listed, in the order they go on sale, including ones that haven't opened or have closed. Show a buy button only when `checkout_url` is set.
 
 ## The location object
 
