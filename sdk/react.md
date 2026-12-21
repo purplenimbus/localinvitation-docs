@@ -1,15 +1,15 @@
 # React
 
-::: warning Coming soon
-This is the planned interface. Until it ships, use the [API](/api/) with `fetch` or your data library.
-:::
+The hooks ship in the same package, under `@localinvitation/sdk/react`. They need React 18 or later and nothing else.
 
 ```tsx
+'use client'
 import { LiProvider, useEvent } from '@localinvitation/sdk/react'
+import { formatMoney } from '@localinvitation/sdk'
 
-function App() {
+export function App() {
   return (
-    <LiProvider apiKey="pk_live_…">
+    <LiProvider apiKey={process.env.NEXT_PUBLIC_LI_PUBLISHABLE_KEY!}>
       <Tickets />
     </LiProvider>
   )
@@ -23,10 +23,10 @@ function Tickets() {
 
   return (
     <ul>
-      {event.ticket_types.map((t) => (
+      {event!.ticket_types!.map((t) => (
         <li key={t.id}>
-          {t.name}: {(t.price.amount / 100).toFixed(2)} {t.price.currency}
-          {t.availability === 'sold_out' ? ' (sold out)' : <a href={event.checkout_url}> Get tickets</a>}
+          {t.name}: {formatMoney(t.price)}{' '}
+          {t.checkout_url ? <a href={t.checkout_url}>Get tickets</a> : t.availability}
         </li>
       ))}
     </ul>
@@ -34,4 +34,23 @@ function Tickets() {
 }
 ```
 
-The hooks return data only. You render it in your own components and design system.
+## Hooks
+
+| Hook | Returns |
+|---|---|
+| `useEvent(idOrSlug, { include, referralKey, initialData })` | `{ data, error, isLoading, refetch }`. Pass `null` to wait. |
+| `useEvents({ ...listParams, initialData, enabled })` | `{ data, meta, links, error, isLoading, refetch }`, where `data` is the events |
+| `useLiClient()` | The client from the nearest `LiProvider` |
+
+`LiProvider` takes a publishable `apiKey` (plus any [client option](/sdk/javascript#options)), or a `client` you made yourself.
+
+## Server first, then the browser
+
+Fetch on the server with a secret key and pass the result as `initialData`. The page renders without a second request, and `refetch` still works in the browser with the publishable key.
+
+```tsx
+const event = await li.events.retrieve('take-4', { include: ['ticket_types'] })
+return <Tickets initialData={event} />
+```
+
+The hooks return data only. Render it in your own components and design system.
