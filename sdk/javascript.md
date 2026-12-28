@@ -1,7 +1,7 @@
 # JavaScript
 
 ```bash
-npm install github:purplenimbus/localinvitation-sdk#v0.1.1
+npm install github:purplenimbus/localinvitation-sdk#v0.2.0
 ```
 
 Works in browsers and on Node 18+ (including Next.js server components). Types are included.
@@ -47,6 +47,8 @@ for await (const event of li.events.listAll({ when: 'past' })) {
 | `title` | `filter[title]` |
 | `free` | `filter[free]` |
 | `venueId` | `filter[venue_id]` |
+| `venue` | `filter[venue]`, a venue's slug |
+| `source` | `filter[source]`: `own` or `venues` ([Venues](/api/events#venues)) |
 | `category` | `filter[category]`, a slug or an array |
 | `sort` | `starts_at` or `-starts_at` |
 | `include` | `ticket_types`, `venue`, `dates` |

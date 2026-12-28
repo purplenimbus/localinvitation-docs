@@ -11,7 +11,7 @@ Three ways to use the API, all on the same endpoints and keys. Pick the one that
 Install from GitHub; npm builds it on install:
 
 ```bash
-npm install github:purplenimbus/localinvitation-sdk#v0.1.1
+npm install github:purplenimbus/localinvitation-sdk#v0.2.0
 ```
 
 Source and releases: [purplenimbus/localinvitation-sdk](https://github.com/purplenimbus/localinvitation-sdk). You can still call the [API](/api/) directly with `fetch`; the SDK uses the same endpoints.
