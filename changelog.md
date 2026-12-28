@@ -2,6 +2,13 @@
 
 Newest first. Additive changes within `v1` are listed here; breaking changes would only come with a new version. See [Versioning](/api/versioning).
 
+## December 2026: venues
+
+- A key whose account owns venues also sees other organizers' public events at those venues
+- `filter[venue]` (a venue's slug) and `filter[source]` (`own` or `venues`) on `GET /events`
+- `organizer.name` on every event
+- SDK 0.2.0: `venue` and `source` on `events.list`, `organizer` on events
+
 ## December 2026: ended tiers and events
 
 - Ticket `availability` can be `ended`: the tier's sale window closed, or the event is over. Ended tiers have no `checkout_url`.
