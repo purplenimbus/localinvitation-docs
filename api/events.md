@@ -6,7 +6,7 @@
 GET /events
 ```
 
-Your account's events, a page at a time: upcoming events by default, soonest first. With a live key, only public, published events; with a test key, also drafts and private events. Each event is the same [event object](#the-event-object) as `GET /events/{id or slug}`.
+Your account's events, plus other organizers' events at venues your account owns ([Venues](#venues)), a page at a time: upcoming events by default, soonest first. Of your own events, a live key sees public, published ones; a test key also sees drafts and private ones. Each event is the same [event object](#the-event-object) as `GET /events/{id or slug}`.
 
 ### Parameters
 
@@ -18,6 +18,8 @@ Your account's events, a page at a time: upcoming events by default, soonest fir
 | `filter[title]` | Events whose title contains this |
 | `filter[free]` | `true` for free events, `false` for paid ones |
 | `filter[venue_id]` | Events at this venue (a venue's `id` from `include=venue`) |
+| `filter[venue]` | Events at this venue, by its slug (`grio`) |
+| `filter[source]` | `own` (only your account's events) or `venues` (only other organizers' events at your venues). Leave out for both. |
 | `filter[category]` | Events in these categories, comma-separated slugs |
 | `sort` | `starts_at` or `-starts_at` (newest first). Default `starts_at`, or `-starts_at` for past events. |
 | `include` | Comma-separated: `ticket_types`, `venue`, `dates` |
@@ -59,7 +61,7 @@ Referral keys aren't taken on the list, because each promoter's link belongs to 
 GET /events/{id or slug}
 ```
 
-Returns one of your account's events. With a live key, only public, published events; with a test key, also drafts and private events. Another account's event is `404 not_found`.
+Returns one of your account's events, or another organizer's public event at a venue your account owns. Of your own events, a live key sees public, published ones; a test key also sees drafts and private ones. Any other event is `404 not_found`.
 
 ### Parameters
 
@@ -105,6 +107,7 @@ curl "https://api.localinvitation.com/api/sdk/v1/events/take-4?include=ticket_ty
       "latitude": 49.2838,
       "longitude": -123.0935
     },
+    "organizer": { "name": "The TAKE Collective" },
     "referral_key": null,
     "url": "https://localinvitation.com/events/take-4",
     "checkout_url": "https://localinvitation.com/events/take-4",
@@ -168,6 +171,7 @@ curl "https://api.localinvitation.com/api/sdk/v1/events/take-4?include=ticket_ty
 | `dress_code` | string \| null | |
 | `currency` | string \| null | ISO 4217, e.g. `CAD` |
 | `location` | [location](#the-location-object) | The event's address |
+| `organizer.name` | string \| null | Who's putting the event on |
 | `referral_key` | string \| null | The referral key you passed, if any |
 | `url` | string | The event's public page |
 | `checkout_url` | string | The event page, where buyers pick tickets. For one tier straight to payment, use the ticket type's `checkout_url`. |
@@ -225,6 +229,21 @@ A key that isn't a referral link for this event is refused with `400 invalid_par
 ::: info
 Table reservations don't credit referrals yet, so `reservation_url` doesn't carry the key.
 :::
+
+## Venues
+
+If your account owns a venue, your key also sees other organizers' events held there, so a venue's site can list everything that's on:
+
+```bash
+curl "https://api.localinvitation.com/api/sdk/v1/events?filter[venue]=grio&include=ticket_types" \
+  -H "Authorization: Bearer sk_live_…"
+```
+
+- Other organizers' events appear only when they're public and published. Their drafts and private events never do, even with a test key.
+- Events are linked to a venue by address: an event at your venue's address is linked automatically.
+- `organizer.name` says who's hosting each one.
+- Referral keys work on these events too, through `GET /events/{id or slug}?referral_key=…`.
+- An organizer's key is unaffected: it sees only its own events.
 
 ## The venue object
 
