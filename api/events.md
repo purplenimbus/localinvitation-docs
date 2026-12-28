@@ -98,14 +98,14 @@ curl "https://api.localinvitation.com/api/sdk/v1/events/take-4?include=ticket_ty
     "currency": "CAD",
     "location": {
       "name": "GRIO",
-      "street": "520 Alexander Street",
+      "street": "390 Industrial Ave",
       "city": "Vancouver",
       "region": "BC",
-      "postal_code": "V6A 1C7",
+      "postal_code": null,
       "country": "Canada",
-      "formatted": "GRIO, 520 Alexander Street, Vancouver, BC",
-      "latitude": 49.2838,
-      "longitude": -123.0935
+      "formatted": "GRIO, 390 Industrial Ave, Vancouver, BC",
+      "latitude": 49.2707,
+      "longitude": -123.0960
     },
     "organizer": { "name": "The TAKE Collective" },
     "referral_key": null,
